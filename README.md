@@ -1,31 +1,33 @@
 # Discrete Fracture Network (DFN) Simulator
 
 ## Overview
-This repository contains the final project for the *Programming and Scientific Computing* (Programmazione e Calcolo Scientifico, PCS) course at Politecnico di Torino. 
-The goal of this C++ project is to process a 3D Discrete Fracture Network (DFN), compute the intersection traces between planar fractures, and generate the corresponding 2D polygonal meshes by cutting the fractures along their traces.
+This repository contains the final project for the *Programming and Scientific Computing (PCS)* course at Politecnico di Torino. 
 
-## Project Pipeline
-The software is divided into two main computational phases:
-1.  **Trace Identification:** Reads a DFN from an input file, computes the intersecting traces between fractures, and classifies them as *passing* (connecting edges) or *non-passing*. Traces are sorted by length.
-2.  **Polygonal Mesh Generation:** Cuts each fracture polygon using its traces, generating a complete PolygonalMesh (0D vertices, 1D edges, 2D sub-polygons) with an anti-clockwise ordering of elements.
+The software is a C++ simulator designed to process 3D Discrete Fracture Networks. It identifies the intersection traces between planar fractures, classifies them, and generates the corresponding 2D polygonal meshes by geometrically cutting the fractures along their traces.
 
-## Technologies & Tools
-*   **Language:** C++ (Object-Oriented, STL)
+## Core Features
+*   **3D Geometry & Intersections:** Computes the exact intersection traces between 3D polygons.
+*   **Bounding Box Optimization:** Implements a 3D Bounding Box (`BBox3D`) pre-check to rapidly discard non-intersecting fractures, drastically reducing the computational cost of solving linear systems.
+*   **Trace Classification:** Automatically classifies traces as *passing* or *non-passing* (Tips) for each fracture and sorts them by length in descending order.
+*   **Polygonal Mesh Generation:** Cuts the original fractures into sub-polygons, generating a complete mesh structure (0D vertices, 1D edges, 2D cells) with anti-clockwise ordering.
+*   **Unit Testing:** Comprehensive test suites implemented using GoogleTest to verify geometric algorithms.
+
+## Technologies Used
+*   **Language:** C++ 
+*   **Linear Algebra:** Eigen (for 3D vector math and matrix operations)
 *   **Build System:** CMake
-*   **Testing:** GoogleTest (Unit and integration testing for geometric algorithms)
-*   **Visualization:** ParaView (Export of 3D meshes and traces to `.vtk`/`.vtu`)
-*   **Documentation:** UML Diagrams & LaTeX
+*   **Testing:** GoogleTest
+*   **Visualization:** ParaView (3D rendering of `.vtk` outputs)
 
 ## Repository Structure
-*   `Project/`: Main source code.
-    *   `src/`: Core C++ algorithms (geometry, intersections).
-    *   `src_paraview/`: Export routines for 3D visualization.
-    *   `src_test/`: GoogleTest suites.
-    *   `DFN/`: Input files with different network scales (from 3 to 362 fractures).
-*   `3rd_party_libraries/`: External dependencies (e.g., Eigen, GoogleTest).
+*   `src/`: Core C++ algorithms for geometry, intersection, and meshing (`Utils.cpp`).
+*   `src_paraview/`: Export routines for 3D visualization.
+*   `src_test/`: GoogleTest suites for unit and integration testing.
+*   `DFN/`: Input datasets with various scales (from 3 to 362 fractures).
+*   `Export_Paraview/`: State files to easily load and color the meshes in ParaView.
 
-## How to Build
-1. Clone the repository.
-2. Navigate to the project folder:
+
+
+1. Navigate to the project directory:
    ```bash
    cd Project
